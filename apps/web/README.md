@@ -1,17 +1,26 @@
-# Turno Web
+# Web de reservas
 
-Interfaz Next.js para reservar cupos en la sesión de demostración. Usa la API de NestJS en `http://localhost:3001` por defecto; puedes cambiar esa dirección con `NEXT_PUBLIC_API_URL`.
+Interfaz en Next.js y React para consultar disponibilidad y reservar, confirmar o cancelar cupos. Para iniciar PostgreSQL y la API, sigue primero la guía de la raíz: [README.md](../../README.md).
 
-## Desarrollo local
+## Levantar localmente
 
-1. Inicia PostgreSQL y aplica la migración y los datos demo siguiendo [las instrucciones de la API](../api/README.md#reservas-locales).
-2. Inicia la API desde `apps/api` con `pnpm start:dev`.
-3. En otra terminal, desde `apps/web`, ejecuta:
+Con PostgreSQL y la API activos, abre otra terminal desde la raíz:
 
-   ```powershell
-   pnpm dev
-   ```
+```powershell
+Set-Location apps/web
+pnpm install
+pnpm dev
+```
 
-4. Abre `http://localhost:3000`.
+Abre <http://localhost:3000>. La web consume `http://localhost:3001` por defecto. Si la API usa otra dirección, configura `NEXT_PUBLIC_API_URL` en el entorno de la web antes de iniciarla o compilarla. El origen de la web debe coincidir con `WEB_ORIGIN` en el `.env` de la raíz.
 
-La página muestra disponibilidad, permite apartar un cupo por 10 minutos, confirmarlo y cancelarlo antes del inicio de la sesión. Si la respuesta de red se pierde, conserva la misma clave de idempotencia al reintentar la misma reserva.
+## Verificar el flujo
+
+La página carga la sesión de demostración, solicita el correo para apartar un cupo durante 10 minutos y muestra acciones para confirmar o cancelar la reserva. Un apartado confirmado puede cancelarse antes del inicio de la sesión.
+
+## Compilar
+
+```powershell
+pnpm build
+pnpm start
+```
