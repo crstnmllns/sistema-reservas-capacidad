@@ -1,0 +1,66 @@
+# Dependencies and package-manager cache
+node_modules/
+.pnpm-store/
+.pnp.*
+
+# Build output and test reports
+dist/
+build/
+.next/
+out/
+coverage/
+.turbo/
+.cache/
+.vercel/
+.netlify/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local environment files and secrets (keep examples)
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+
+# Logs and temporary files
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+*.tmp
+*.temp
+tmp/
+temp/
+
+# Local tools, nested repositories, and editor state
+.git/
+.agents/
+.codex/
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local database/runtime artifacts
+*.sqlite
+*.sqlite3
+*.db
+*.pid
+*.seed
+*.pid.lock
+
+# Terraform local state and secrets
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
