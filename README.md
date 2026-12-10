@@ -13,7 +13,7 @@ Aplicación de reservas con cupos limitados. El frontend usa Next.js; la API usa
 Ejecuta desde la raíz del repositorio, en PowerShell:
 
 ```powershell
-Copy-Item .env.example .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 docker compose up -d postgres
 docker compose cp apps/api/database/migrations/001_initial.sql postgres:/tmp/001_initial.sql
 docker compose exec -T postgres sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" -f /tmp/001_initial.sql'
